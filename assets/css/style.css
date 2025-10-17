@@ -728,3 +728,28 @@ footer small {
     color: black !important;
   }
 }
+
+/* Chart Styling */
+.chart-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.chart-container h3 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-align: center;
+  position: relative;
+}
+
+.chart-container h3::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(45deg, var(--primary-cyan), var(--primary-dark));
+  border-radius: 2px;
+}

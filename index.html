@@ -6,6 +6,10 @@
   <title>Aston Martin Official Dealer</title>
   <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body class="bg-dark text-light">
 
@@ -215,6 +219,14 @@
               </div>
             </div>
           </div>
+
+          <!-- Chart Section -->
+          <div class="chart-container mt-5">
+            <h3 class="text-cyan mb-4">Monthly Sale Performance 2024</h3>
+            <div class="bg-dark p-4 rounded">
+              <canvas id="salesChart" width="400" height="200"></canvas>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -270,9 +282,6 @@
   <script src="assets/bootstrap/js/jquery.min.js"></script>
   <script src="assets/bootstrap/js/popper.min.js"></script>
   <script src="assets/bootstrap/js/bootstrap.min.js"></script>
-  
-  <!-- Bootstrap Icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
 
   <script>
     // Efek fade-in & fade-out
@@ -317,6 +326,69 @@
         document.querySelector('.navbar').style.background = '';
       }
     });
+
+    // Sales Performance Chart
+    const salesChart = document.getElementById('salesChart');
+    if (salesChart) {
+      const chart = new Chart(salesChart, {
+        type: 'line',
+        data: {
+          labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+          datasets: [{
+            label: 'Cars Sold',
+            data: [12, 19, 15, 22, 18, 25, 30, 28, 32, 35, 40, 45],
+            backgroundColor: 'rgba(0, 188, 212, 0.2)',
+            borderColor: 'rgba(0, 188, 212, 1)',
+            borderWidth: 3,
+            tension: 0.4,
+            pointBackgroundColor: 'rgba(0, 188, 212, 1)',
+            pointBorderColor: '#fff',
+            pointBorderWidth: 2,
+            pointRadius: 5,
+            pointHoverRadius: 7
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              labels: {
+                color: '#e0e0e0',
+                font: {
+                  size: 14
+                }
+              }
+            },
+            tooltip: {
+              backgroundColor: 'rgba(30, 30, 30, 0.9)',
+              titleColor: '#00bcd4',
+              bodyColor: '#e0e0e0',
+              borderColor: '#00bcd4',
+              borderWidth: 1
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: {
+                color: 'rgba(255, 255, 255, 0.1)'
+              },
+              ticks: {
+                color: '#e0e0e0'
+              }
+            },
+            x: {
+              grid: {
+                color: 'rgba(255, 255, 255, 0.1)'
+              },
+              ticks: {
+                color: '#e0e0e0'
+              }
+            }
+          }
+        }
+      });
+    }
   </script>
 
 </body>
